@@ -17,13 +17,21 @@ class MT_Track_Updater {
 	const SLUG = 'mt-track';
 
 	public static function init() {
-		// Cópia de desenvolvimento: uma atualização apagaria o repositório local.
-		if ( is_dir( MT_TRACK_DIR . '/.git' ) ) {
+		if ( self::is_dev_copy() ) {
 			return;
 		}
 		add_filter( 'update_plugins_github.com', array( __CLASS__, 'check' ), 10, 3 );
 		add_filter( 'auto_update_plugin', array( __CLASS__, 'auto_update' ), 10, 2 );
 		add_filter( 'plugins_api', array( __CLASS__, 'details' ), 10, 3 );
+	}
+
+	/**
+	 * Repositório git num WordPress local: atualizar apagaria mudanças não publicadas.
+	 * Só o .git não basta, porque um zip feito da pasta de desenvolvimento o leva para o site.
+	 */
+	private static function is_dev_copy() {
+		$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		return file_exists( MT_TRACK_DIR . '/.git' ) && preg_match( '/^(localhost|127\.0\.0\.1)$|\.(local|localhost|test)$/i', $host );
 	}
 
 	public static function check( $update, $plugin_data, $plugin_file ) {
@@ -74,6 +82,7 @@ class MT_Track_Updater {
 			'url'          => self::REPO,
 			// Montado aqui, e não lido do JSON: o pacote só pode vir deste repositório.
 			'package'      => self::REPO . '/releases/download/v' . $info['version'] . '/mt-track.zip',
+			'tested'       => isset( $info['tested'] ) ? (string) $info['tested'] : '',
 			'requires'     => isset( $info['requires'] ) ? (string) $info['requires'] : '',
 			'requires_php' => isset( $info['requires_php'] ) ? (string) $info['requires_php'] : '',
 		);

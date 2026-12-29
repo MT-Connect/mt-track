@@ -18,8 +18,8 @@ git fetch --quiet --tags origin
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 git archive --format=zip --prefix=mt-track/ -o "$out/mt-track.zip" HEAD
-printf '{"version":"%s","requires":"%s","requires_php":"%s"}\n' \
-  "$version" "$(header 'Requires at least')" "$(header 'Requires PHP')" > "$out/update.json"
+printf '{"version":"%s","tested":"%s","requires":"%s","requires_php":"%s"}\n' \
+  "$version" "$(header 'Tested up to')" "$(header 'Requires at least')" "$(header 'Requires PHP')" > "$out/update.json"
 
 git push origin main
 gh release create "v$version" "$out/mt-track.zip" "$out/update.json" \
