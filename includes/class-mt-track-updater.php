@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class MT_Track_Updater {
 
-	const REPO = 'https://github.com/robertomerbach/mt-track';
+	const REPO = 'https://github.com/MT-Connect/mt-track';
 	const SLUG = 'mt-track';
 
 	public static function init() {
