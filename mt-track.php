@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MT track
  * Description:       Pixel da Meta com visualização e clique em anúncios, enviados pelo navegador e pelo servidor (API de Conversões) com deduplicação, e localização do visitante pelo Cloudflare.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Roberto Merbach
@@ -30,7 +30,7 @@ if ( defined( 'MT_TRACK_VERSION' ) ) {
 	return;
 }
 
-define( 'MT_TRACK_VERSION', '1.1.1' );
+define( 'MT_TRACK_VERSION', '1.1.2' );
 define( 'MT_TRACK_GRAPH_VERSION', 'v27.0' );
 define( 'MT_TRACK_DIR', __DIR__ );
 define( 'MT_TRACK_FILE', __FILE__ );
